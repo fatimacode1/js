@@ -1,10 +1,10 @@
 //SECTION 1 -- fundamentals of programming
 
+const { keyIn } = require("readline-sync");
+
 //Programming is the process of writing instructions that tell a computer what to do.
 
-
 //Alogorithm is a step by step procedure for solving a problem
-
 
 //Operators
 
@@ -16,19 +16,18 @@
 //4. Logical || &&,||, !
 
 {
-
-    let a = 10;
-    let b = 5;
-    console.log(a + b);
-    console.log(a > b);
-    console.log(a === b); 
+  let a = 10;
+  let b = 5;
+  console.log(a + b);
+  console.log(a > b);
+  console.log(a === b);
 }
 
 //Expression
 
 //An expression is a piece of code that produces or evaluates to a value
 
-//Input 
+//Input
 
 //Input means receiving data from the user or another source
 
@@ -48,12 +47,11 @@
 
 //SECTION 2 -- Fundamentals and Data Types
 
-//1. variables 
+//1. variables
 
 //variables are named containers used to store data
 
 //let, const, var
-
 
 //2. Data Types
 
@@ -91,111 +89,98 @@
 //B. Type Coercion
 //Type coercion happens when JavaScript automatically converts a value from one type to another during an operation.
 
-
 //SECTION 3 -- CONTROL FLOW AND CONDITIONAL STATEMENTS
 
 //if statement
 {
-    let age = 23;
+  let age = 23;
 
-    if (age >= 18) {
-        console.log("Your are eligible");
-        
-    }
+  if (age >= 18) {
+    console.log("Your are eligible");
+  }
 }
 
 //if...else statement
 {
-    let age = 16;
+  let age = 16;
 
-    if (age >= 18) {
-        console.log("You can vote");
-        
-    } else {
-        console.log("You cannot vote");
-        
-    }
+  if (age >= 18) {
+    console.log("You can vote");
+  } else {
+    console.log("You cannot vote");
+  }
 }
 
 //else if statement
 {
-    let marks = 85;
+  let marks = 85;
 
-    if (marks >= 90) {
-        console.log("Grade A");
-        
-    } else if (marks >= 75) {
-        console.log("Grade B");
-        
-    } else if (marks >= 50) {
-        console.log("Grade C");
-        
-    } else {
-        console.log("Fail");
-        
-    }
+  if (marks >= 90) {
+    console.log("Grade A");
+  } else if (marks >= 75) {
+    console.log("Grade B");
+  } else if (marks >= 50) {
+    console.log("Grade C");
+  } else {
+    console.log("Fail");
+  }
 }
 
-//nested if elements 
+//nested if elements
 {
-    let age = 23;
-    let hasID = false;
+  let age = 23;
+  let hasID = false;
 
-    if (age >= 18) {
-        if (hasID) {
-            console.log("Entry allowed");
-            
-        } else {
-            console.log("ID required");
-            
-        }
+  if (age >= 18) {
+    if (hasID) {
+      console.log("Entry allowed");
     } else {
-        console.log("Not allowed");
-        
+      console.log("ID required");
     }
+  } else {
+    console.log("Not allowed");
+  }
 }
 
 //switch statement
 
 let day = 2;
 switch (day) {
-        case 1:
-        console.log("Mon");
-        break;
-        case 2:
-        console.log("Tue");
-        break;
-        case 3:
-        console.log("Wed");
-        break;
-        case 4:
-        console.log("Thu");
-        break;
-        case 5:
-        console.log("Fri");
-        break;
-        case 6:
-        console.log("Sat");
-        break;
-        default: 
-        console.log("Invalid day");            
+  case 1:
+    console.log("Mon");
+    break;
+  case 2:
+    console.log("Tue");
+    break;
+  case 3:
+    console.log("Wed");
+    break;
+  case 4:
+    console.log("Thu");
+    break;
+  case 5:
+    console.log("Fri");
+    break;
+  case 6:
+    console.log("Sat");
+    break;
+  default:
+    console.log("Invalid day");
 }
 
 {
-    let fruit = "apple";
+  let fruit = "apple";
 
-    switch (fruit) {
-
-        case "apple":
-            console.log("red");
-            break;
-            case "mango":
-                console.log("yellow");
-                break;
-                default: 
-                    console.log("invalid fruit");
-                           
-    }
+  switch (fruit) {
+    case "apple":
+      console.log("red");
+      break;
+    case "mango":
+      console.log("yellow");
+      break;
+    default:
+      console.log("invalid fruit");
+  }
 }
 
 //ternary operator
@@ -203,10 +188,9 @@ switch (day) {
 //condition ? expressionTrue : expressionFalse;
 
 {
-    let age = 24;
- let result = age ? "Adult" : "Minor";
- console.log(result);
- 
+  let age = 24;
+  let result = age ? "Adult" : "Minor";
+  console.log(result);
 }
 
 //flasy values
@@ -228,57 +212,50 @@ switch (day) {
 */
 
 {
-    let username = "";
+  let username = "";
 
-    if (username) {
-        console.log("Welcome");
-        
-    } else {
-        console.log("Please enter your username");
-        
-    }
+  if (username) {
+    console.log("Welcome");
+  } else {
+    console.log("Please enter your username");
+  }
 }
 
 //logical operations in conditions
 
 //&&
 {
-    let age = 23;
-    let hasTicket = true;
+  let age = 23;
+  let hasTicket = true;
 
-    if (age >= 18 && hasTicket) {
-        console.log("Entry allowed");
-        
-    }
+  if (age >= 18 && hasTicket) {
+    console.log("Entry allowed");
+  }
 }
 
 //||
 {
-    let isAdmin = false;
-    let isModerator = true;
+  let isAdmin = false;
+  let isModerator = true;
 
-    if (isAdmin || isModerator) {
-        console.log("Access granted");
-        
-    }
+  if (isAdmin || isModerator) {
+    console.log("Access granted");
+  }
 }
 
 //!
 {
-    let isLoggedIn = false;
+  let isLoggedIn = false;
 
-    if (!isLoggedIn) {
-        console.log("Please log in");
-        
-    }
+  if (!isLoggedIn) {
+    console.log("Please log in");
+  }
 }
 
 //strict equality vs loose equality
 {
-    console.log(5 == "5");
-    console.log(5 === "5");
-    
-    
+  console.log(5 == "5");
+  console.log(5 === "5");
 }
 
 //SECTION 4 -- STRING AND ARRAY METHODS
@@ -287,11 +264,11 @@ switch (day) {
 //string is a sequence of characters
 
 {
-    let name = "Barbie";
-    
-    console.log(name[0]);
-    console.log(name.toLowerCase());
-    console.log(name.length);
+  let name = "Barbie";
+
+  console.log(name[0]);
+  console.log(name.toLowerCase());
+  console.log(name.length);
 }
 
 //string methods
@@ -311,7 +288,6 @@ switch (day) {
     concat()
 
 */
-
 
 //array
 //arry stores multiple values in a single variable
@@ -340,23 +316,22 @@ findIndex()
 //find()
 
 {
-    let nums = [5, 12, 18, 25, 30];
+  let nums = [5, 12, 18, 25, 30];
 
-    let result = nums.find(num => num > 15);
-    
-    console.log(result);
-   //it returns the first element that satisfies the condition 
+  let result = nums.find((num) => num > 15);
+
+  console.log(result);
+  //it returns the first element that satisfies the condition
 }
 
 //findIndex() works similarly but returns the index
 
 {
-      let nums = [5, 12, 18, 25, 30];
+  let nums = [5, 12, 18, 25, 30];
 
-      let result = nums.findIndex(num => num > 15);
-      
-      console.log(result);
-      
+  let result = nums.findIndex((num) => num > 15);
+
+  console.log(result);
 }
 
 //transforming arrays
@@ -364,35 +339,32 @@ findIndex()
 //forEach()
 //executes a callback function for each array element
 {
-    let nums = [1, 2, 3];
+  let nums = [1, 2, 3];
 
-    nums.forEach(num => {
-        console.log(num);
-        
-    });
+  nums.forEach((num) => {
+    console.log(num);
+  });
 }
 
 //map()
 //creates a new array by transforming each element
 {
-    let nums = [1, 2, 3, 4];
+  let nums = [1, 2, 3, 4];
 
-    let doubled = nums.map(num => num * 2);
+  let doubled = nums.map((num) => num * 2);
 
-    console.log(doubled);
-    
+  console.log(doubled);
 }
 
 //filter
 //creates a new array containing only the elements that satisfy a condition
 
 {
-    let nums = [10, 15, 20, 25, 30];
+  let nums = [10, 15, 20, 25, 30];
 
-    let result = nums.filter(num => num >= 20);
+  let result = nums.filter((num) => num >= 20);
 
-    console.log(result);
-    
+  console.log(result);
 }
 
 //reduce()
@@ -406,43 +378,39 @@ array.reduce((accumulator, currentValue) => {
 */
 
 {
-    let nums = [10, 20, 30];
+  let nums = [10, 20, 30];
 
-    let total = nums.reduce((acc, curr) => {
-        return acc + curr;
-    }, 0)
+  let total = nums.reduce((acc, curr) => {
+    return acc + curr;
+  }, 0);
 
-    console.log(total);
-    
+  console.log(total);
 }
 
 //sort()
 //sort array elements and modifies the original array
 {
-    let fruits = ["mango", "apple", "banana"];
+  let fruits = ["mango", "apple", "banana"];
 
-    fruits.sort();
+  fruits.sort();
 
-    console.log(fruits);
-    
+  console.log(fruits);
 }
 
 //doesn't work with numbers
 //we have to use this
 
 {
-    let nums = [100, 5, 25, 10];
+  let nums = [100, 5, 25, 10];
 
-    nums.sort((a, b) => a - b);
+  nums.sort((a, b) => a - b);
 
-    console.log(nums);
+  console.log(nums);
 
-    //for descending order
+  //for descending order
 
-    //nums.sort((a, b) => b - a);
-    
+  //nums.sort((a, b) => b - a);
 }
-
 
 //reverse()
 //reverse the order of elements and modifies the original array
@@ -450,11 +418,11 @@ array.reduce((accumulator, currentValue) => {
 //concat()
 //combines two or more arrays into a new array
 {
-    let first = [1, 2];
-    let second = [3, 4];
+  let first = [1, 2];
+  let second = [3, 4];
 
-    let result = first.concat(second);
-    console.log(result);  
+  let result = first.concat(second);
+  console.log(result);
 }
 
 //join()
@@ -462,14 +430,13 @@ array.reduce((accumulator, currentValue) => {
 //converts array elements into a string using a separator
 
 {
-    let alphabets = ["a", "b", "c", "d"];
+  let alphabets = ["a", "b", "c", "d"];
 
-    console.log(alphabets.join(", "));
+  console.log(alphabets.join(", "));
 }
 
 //split() converts string into an array
 //join() converts an array into a string
-
 
 //mutating method
 /*
@@ -492,105 +459,97 @@ toSpliced()
 //method chaining means calling multiple methods one after another on the same result
 
 {
-    let numbers = [1, 2, 3, 4, 5, 6];
+  let numbers = [1, 2, 3, 4, 5, 6];
 
-    let result = numbers.filter(num => num % 2 === 0).map(num => num * 2);
+  let result = numbers.filter((num) => num % 2 === 0).map((num) => num * 2);
 
-    console.log(result);
-    
+  console.log(result);
 }
 
 //callback functions
 //a callback is simply a function passed as an argument to another function
 
 {
-    function greet(name) {
-        console.log(`Hello ${name}!`);
-        
-    }
+  function greet(name) {
+    console.log(`Hello ${name}!`);
+  }
 
-    function processUser(callback) {
-        callback("Barbie");
-    }
+  function processUser(callback) {
+    callback("Barbie");
+  }
 
-    processUser(greet);
+  processUser(greet);
 }
 
 {
-    function calculate(num, callback) {
-        callback(num);
-    }
+  function calculate(num, callback) {
+    callback(num);
+  }
 
-    function double(num) {
-        console.log(num * 2);
-        
-    }
+  function double(num) {
+    console.log(num * 2);
+  }
 
-    calculate(5, double);
+  calculate(5, double);
 }
-
 
 //basic callback syntax
 {
-    function firstFunc(callback) {
-        callback();
-    }
+  function firstFunc(callback) {
+    callback();
+  }
 
-    function secondFunc() {
-        console.log("Hello!");
-        
-    }
+  function secondFunc() {
+    console.log("Hello!");
+  }
 
-    firstFunc(secondFunc)
+  firstFunc(secondFunc);
 }
 
 //callback with parameters
 
 {
-    function firstFunc(callback) {
-        callback("Barbie");
-    }
+  function firstFunc(callback) {
+    callback("Barbie");
+  }
 
-    function secondFunc(name) {
-        console.log(`Hello ${name}`);
-        
-    }
+  function secondFunc(name) {
+    console.log(`Hello ${name}`);
+  }
 
-    firstFunc(secondFunc);
+  firstFunc(secondFunc);
 }
 
 //callback using anonymous function
 {
-    function processUser(callback) {
-        callback("Barbie");
-    }
-    processUser(function(name) {
-        console.log(`Hello ${name}`);
-        
-    });
+  function processUser(callback) {
+    callback("Barbie");
+  }
+  processUser(function (name) {
+    console.log(`Hello ${name}`);
+  });
 }
 
 //callback using an arrow function
 
 {
-    function processUser(callback) {
-        callback("Barbie");
-    }
+  function processUser(callback) {
+    callback("Barbie");
+  }
 
-    processUser((name) => {
-        console.log(`Hello ${name}`);
-        
-    });
+  processUser((name) => {
+    console.log(`Hello ${name}`);
+  });
 }
 
 //in array methods, the callback is executed for each element
 
 {
-    let nums = [10, 20, 30];
+  let nums = [10, 20, 30];
 
-    nums.map(function(num) {
-        return num * 2;
-    });
+  nums.map(function (num) {
+    return num * 2;
+  });
 }
 
 //can also use arraow functions
@@ -598,106 +557,418 @@ toSpliced()
 
 //1.
 {
-    let message = "js is fun";
-    console.log(message.toUpperCase());
+  let message = "js is fun";
+  console.log(message.toUpperCase());
 }
 
 //2.
 {
-    let name = "     Barbie   ";
-    console.log(name.trim());
-    
+  let name = "     Barbie   ";
+  console.log(name.trim());
 }
 
 //3.
 {
-    let message = "I am learning JavaScript"
+  let message = "I am learning JavaScript";
 
-    console.log(message.includes("JavaScript"));
-    
+  console.log(message.includes("JavaScript"));
 }
 
 //4.
 {
-    let lang = "JavaScript";
-    console.log(lang.slice(4, 10));
-    
+  let lang = "JavaScript";
+  console.log(lang.slice(4, 10));
 }
 
-//5. 
+//5.
 {
-    let fruits = "apple, banana, mango";
+  let fruits = "apple, banana, mango";
 
-    console.log(fruits.split(", "));
-    
+  console.log(fruits.split(", "));
 }
 
-//6. 
+//6.
 {
-    let fruits = ["apple", "mango", "banana", "kiwi", "cherry"];
-    console.log(fruits.push("pineapple"));
-    console.log(fruits.shift());    
+  let fruits = ["apple", "mango", "banana", "kiwi", "cherry"];
+  console.log(fruits.push("pineapple"));
+  console.log(fruits.shift());
 }
 
-//7. 
+//7.
 {
-    let array = [1, 2, 3, 4, 5, 6];
-    console.log(array.slice(0, 3));
-    console.log(array.splice(2, 2));
+  let array = [1, 2, 3, 4, 5, 6];
+  console.log(array.slice(0, 3));
+  console.log(array.splice(2, 2));
 }
 
-//8. 
+//8.
 {
-    let nums = [10, 20, 30, 40, 50];
-    console.log(nums.indexOf(30));
-    
+  let nums = [10, 20, 30, 40, 50];
+  console.log(nums.indexOf(30));
 }
 
 //9.
 {
-    let nums = [2, 4, 6, 8];
-    let doubled = nums.map(num => num * 2);
-    console.log(doubled);
-    
+  let nums = [2, 4, 6, 8];
+  let doubled = nums.map((num) => num * 2);
+  console.log(doubled);
 }
 
-//10. 
+//10.
 {
-    let nums = [20, 60, 40, 80, 100];
-    let greaterThan50 = nums.filter(num => num > 50);
-    console.log(greaterThan50);
-    
-    
+  let nums = [20, 60, 40, 80, 100];
+  let greaterThan50 = nums.filter((num) => num > 50);
+  console.log(greaterThan50);
 }
 
 //11.
 {
-    let nums = [10, 20, 30, 40, 50];
-    let greaterThan25 = nums.find(num => num > 25);
-    console.log(greaterThan25);
+  let nums = [10, 20, 30, 40, 50];
+  let greaterThan25 = nums.find((num) => num > 25);
+  console.log(greaterThan25);
 }
 
-//12. 
+//12.
 {
-    let nums = [10, 20, 30, 40];
-    let red = nums.reduce((acc, curr) => acc + curr);
-    console.log(red);
-    
+  let nums = [10, 20, 30, 40];
+  let red = nums.reduce((acc, curr) => acc + curr);
+  console.log(red);
 }
 
 //13.
 {
-    let nums = [100, 5, 25, 10];
-    let sorting = nums.sort((a, b) => a - b);
-    console.log(sorting);
-    
+  let nums = [100, 5, 25, 10];
+  let sorting = nums.sort((a, b) => a - b);
+  console.log(sorting);
 }
 
 //14.
 {
-    let numbers = [5, 10, 15, 20, 25, 30];
+  let numbers = [5, 10, 15, 20, 25, 30];
 
-    let combined = numbers.filter(num => num > 10).map(num => num * 3);
-    console.log(combined);
+  let combined = numbers.filter((num) => num > 10).map((num) => num * 3);
+  console.log(combined);
+}
+
+//SECTION 5 -- CONTROL FLOW WITH LOOPS
+
+//for loop
+
+/*
+for (initialization; condition; update) {
+}
+*/
+
+{
+  for (let i = 1; i <= 5; i++) {
+    console.log(i);
+  }
+}
+
+//while loop
+
+/* while (condition) {
+}
+*/
+
+{
+  let i = 1;
+
+  while (i <= 5) {
+    console.log(i);
+    i++;
+  }
+}
+
+//do...while loop
+
+/*
+do {
+} while (condition)
+ */
+{
+  let i = 1;
+
+  do {
+    console.log("i", i);
+    i++;
+  } while (i <= 5);
+}
+
+//for...of loop
+
+/*
+for (let value of iterable) {
+}
+*/
+
+{
+  let fruits = ["apple", "orange", "mango", "cherry"];
+
+  for (let fruit of fruits) {
+    console.log(fruit);
+  }
+
+  let word = "Barbie";
+
+  for (let character of word) {
+    console.log(character);
+  }
+}
+
+//for...in loop
+
+/*
+for (let key in object) {
+}
+*/
+
+{
+  let student = {
+    name: "barbie",
+    age: 23,
+    class: "postgraduate",
+    subject: "math",
+  };
+
+  for (let key in student) {
+    console.log(key);
+    console.log(student[key]);
+  }
+}
+
+//break
+
+//break immdediatelt terminates a loop
+
+{
+  for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+      break;
+    }
+    console.log(i);
+  }
+}
+
+//continue
+
+//continue skips the current iteration and moves to the next one
+
+{
+  for (let i = 1; i <= 5; i++) {
+    if (i == 3) {
+      continue;
+    }
+    console.log(i);
+  }
+}
+
+//break = exit the loop
+//continue = skip the iteration
+
+//nested loops
+//a nested loop is simply a loop inside another loop
+
+{
+  for (let i = 1; i <= 3; i++) {
+    for (let j = 1; j <= 2; j++) {
+      console.log(i, j);
+    }
+  }
+}
+
+//Iterating over a 2D array
+{
+  let matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ];
+
+  console.log(matrix[0][0]);
+
+  //using nested loops
+
+  for (let i = 0; i < matrix.length; i++) {
+    for (let j = 0; j < matrix[i].length; j++) {
+      console.log(matrix[i][j]);
+    }
+  }
+}
+
+//looping through arrays using indexes
+
+{
+  let fruits = ["Apple", "Mango", "Banana"];
+
+  for (let i = 0; i < fruits.length; i++) {
+    console.log(i, fruits[i]);
+  }
+}
+
+//entries() with for...of
+// {
+//     for (let [index, fruit] of fruits.entries()) {
+//         console.log(index, fruit);
+
+//     }
+// }
+
+{
+  let colors = ["red", "blue", "green", "purple"];
+
+  for (let [index, color] of colors.entries()) {
+    console.log(color, index);
+  }
+}
+//loop performance and practical best practices
+
+{
+  let fruits = ["Apple", "Mango", "Banana"];
+
+  for (let i = 0, len = fruits.length; i < len; i++) {
+    console.log(fruits[i]);
+  }
+}
+
+//practical exercises
+
+//1.
+{
+  for (let i = 1; i <= 20; i++) {
+    console.log(i);
+  }
+}
+
+//2.
+{
+  for (let i = 2; i <= 50; i += 2) {
+    console.log(i);
+  }
+}
+
+//3.
+{
+  for (let i = 10; i >= 1; i--) {
+    console.log(i);
+  }
+}
+
+//4.
+{
+  for (let i = 5; i <= 50; i += 5) {
+    console.log(i);
+  }
+}
+//5
+{
+  let sum = 0;
+
+  for (let i = 1; i <= 100; i++) {
+    sum += i;
+  }
+  console.log(sum);
+}
+
+//6.
+{
+  let i = 1;
+  while (i <= 10) {
+    console.log(i);
+    i++;
+  }
+}
+
+//7.
+{
+  let i = 5;
+
+  do {
+    console.log(i);
+    i++;
+  } while (i <= 1);
+}
+
+//8.
+{
+  let fruits = ["apple", "orange", "mango", "pomegranate"];
+  for (const fruit of fruits) {
+    console.log(fruit);
+  }
+}
+
+//9.
+{
+  let student = {
+    name: "barbie",
+    age: 23,
+    department: "computer science",
+    year: "4th year",
+  };
+
+  for (const key in student) {
+    // console.log(key);
+    console.log(key, student[key]);
+  }
+}
+
+//10.
+{
+  for (let i = 1; i <= 10; i++) {
+    if (i === 5) {
+      continue;
+    }
+
+    if (i === 8) {
+      break;
+    }
+
+    console.log(i);
+  }
+}
+
+//11.
+{
+  for (let i = 1; i <= 5; i++) {
+    let star = "";
+    for (let j = 1; j <= i; j++) {
+      star += "*";
+    }
+    console.log(star);
+  }
+}
+
+//12.
+{
+  let matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ];
+
+  for (let i = 0; i < matrix.length; i++) {
+    let row = "";
+    for (let j = 0; j < matrix[i].length; j++) {
+      row += matrix[i][j] + " ";
+      
+    }
+    console.log(row);
     
+  }
+}
+
+//13.
+{
+  let arr = [12, 45, 7, 89, 23, 56];
+
+  let largest = arr[0];
+
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > largest) {
+      largest = arr[i];
+    }
+  }
+  console.log(largest);
+  
+  
 }
