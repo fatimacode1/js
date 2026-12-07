@@ -1,5 +1,6 @@
 //SECTION 1 -- fundamentals of programming
 
+const { use } = require("react");
 const { keyIn } = require("readline-sync");
 
 //Programming is the process of writing instructions that tell a computer what to do.
@@ -971,4 +972,328 @@ for (let key in object) {
   console.log(largest);
   
   
+}
+
+//SECTION 7 -- OBJECT LITERALS AND MATH OBJECTS
+
+
+//object stores data in key-value pairs
+
+{
+  const student = {
+    name: "Barbie",
+    age: 23,
+    department: "Computer Science",
+    isEnrolled: true 
+  };
+  console.log(student);
+
+  //dot notation
+  console.log(student.name);
+
+  //bracket notation
+  console.log(student["age"]);
+  
+  //adding and updating properties
+  student.city = "Hyderabad";
+  console.log(student);
+  
+  
+//update the existing property
+student.age = 24;
+console.log(student.age);  
+
+//deleting properties
+delete student.city;
+console.log(student);
+
+}
+
+
+//a const object cannot be reassigned, but its properties can be modified
+
+{
+  const user = {
+    name: "Barbie"
+  };
+
+  user.name = "Alex"; //allowed
+
+  console.log(user);
+  
+}
+
+//object methods
+//functions in object called as method
+{
+  const user = {
+    name: "Barbie",
+
+    greet: function() {
+      console.log("Hello!");
+      
+    }
+  };
+  user.greet();
+}
+
+//modern method syntax
+{
+  const user = {
+    name: "Marinette",
+    greet() {
+      console.log("Hello!");
+      
+    }
+  };
+  user.greet();
+}
+
+//this keyword
+{
+  const user = {
+    name: "Barbie",
+
+    greet() {
+      console.log(`Hellom ${this.name}!`);
+      
+    }
+  };
+
+  user.greet();
+}
+
+//nested objects
+{
+  const student = {
+    name: "Barbie",
+    age: 23,
+
+    address: {
+      city: "Hyderabad",
+      country: "India"
+    }
+  };
+
+  console.log(student.address.city);
+  console.log(student.address.country);  
+}
+
+//object destructuring
+{
+  const user = {
+    name: "Barbie",
+    age: 23,
+    city: "Hyderabad"
+  };
+
+  const {name, age} = user;
+
+  console.log(name);
+  console.log(age);
+  
+  //renaming variables
+  const {name: username} = user;
+  console.log(username); 
+
+  //set default values
+  const {country = "India"} = user;
+  console.log(country);
+  console.log(user);
+  
+  
+}
+
+//object methods
+//object.keys()
+//object.values()
+//object.entries()
+{
+  const user = {
+    name: "Barbie",
+    age: 23,
+    city: "Hyderabad"
+};
+
+console.log(Object.keys(user));
+
+
+//Object.values()
+console.log(Object.values(user));
+
+
+//Object.entries()
+console.log(Object.entries(user));
+
+//loop through these entries
+for (const [key, value] of Object.entries(user)) {
+  console.log(key, value);
+  
+}
+
+//checking whether a property exists
+//Object.hasOwn()
+console.log(Object.hasOwn(user, "name"));
+
+//optional chaining
+console.log(user.address?.city);
+
+}
+
+//spead syntax with objects
+{
+  const user = {
+    name: "Barbie",
+    age: 23,
+  };
+
+  const updatedUser = {
+    ...user,
+    city: "Hyderabad"
+  };
+
+  console.log(updatedUser);
+  
+}
+
+//PART 2
+//math object
+
+{
+  console.log(Math.max(10, 20, 30, 40));
+  console.log(Math.min(10, 20, 30, 40));
+}
+
+//using these with array
+{
+  const nums = [10, 20, 30, 40,];
+
+  console.log(Math.max(...nums));
+  console.log(Math.min(...nums)); 
+}
+
+//random numbers
+{
+  console.log(Math.random());
+
+  //integer between 1 to 10
+  console.log(Math.floor((Math.random() * 10) + 1));
+  
+
+  //formula
+  //Math.floor(Math.random() * (max - min + 1) + mins);
+
+  console.log(Math.PI);
+  
+  
+  
+}
+
+//1.
+{
+  const student = {
+    name: "Barbie",
+    age: 23,
+    department: "Computer Science",
+    grade: "A+"
+  };
+  console.log(student.name);
+  console.log(student["age"]);
+  
+  student.grade = "O+";
+  student.city = "Hyderabad";
+  delete student.department;
+  console.log(student);
+}
+
+//2.
+{
+  const user = {
+    name: "Barbie",
+    greet() {
+      console.log(`Hello, ${this.name}!`);
+      
+    }
+  }
+
+  user.greet();
+}
+
+//3.
+{
+  const obj = {
+    name: "Barbie",
+    address: {
+      city: "Hyderabad",
+      country: "India"
+    }
+  }
+  console.log(obj.address.city);
+  
+}
+
+//4.
+{
+  const student = {
+    name: "Barbie",
+    age: 23,
+    city: "Hyderabad",
+    country: "India"
+  };
+
+  const {name: username, age} = student;
+  console.log(username);
+  console.log(age);
+  
+ console.log(Object.keys(student));
+ console.log(Object.values(student));
+ console.log(Object.entries(student));
+ console.log(Object.hasOwn(student, "name"));
+  console.log(Object.hasOwn(student, "salary"));
+
+}
+
+//5.
+{
+  const user = {
+    name: "Barbie"
+  };
+  console.log(user.address?.city);
+  
+}
+
+//6.
+{
+   const student = {
+    name: "Barbie",
+    age: 23,
+    city: "Hyderabad",
+    country: "India"
+  };
+
+  const updatedStudent = {
+    ...student,
+    email: "barbie@example.com"
+  }
+
+  console.log(updatedStudent);
+  
+}
+
+//7.
+{
+  console.log(Math.round(7.8));
+  console.log(Math.floor(7.8));
+  console.log(Math.ceil(7.8));
+  console.log(Math.abs(-45));
+
+  const nums = [12, 45, 7, 89, 23, 56];
+
+  console.log(Math.max(...nums));
+  console.log(Math.min(...nums));
+
+  console.log(Math.floor(Math.random() * (100 - 1 + 1) + 1));
+console.log(Math.floor(Math.random() * 100) + 1);
+
+  //Math.floor(Math.random() * (max - min + 1) + min); 
 }
