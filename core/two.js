@@ -1297,3 +1297,587 @@ console.log(Math.floor(Math.random() * 100) + 1);
 
   //Math.floor(Math.random() * (max - min + 1) + min); 
 }
+
+//SECTION 7 - FUNCTIONS AND SCOPES
+
+//function
+//function is a reusable block of code desgined to perform a particular task
+{
+function greet() {
+  console.log("Hello, Barbie!");
+}
+greet();
+greet();
+}
+
+//function parameters and arguments
+
+//parameters are variables listed in the function 
+
+//arguments are the actual values passed when calling the function
+{
+function greet(name){
+  console.log(`Hello, ${name}!`);
+  
+}
+greet("Barbie");
+
+
+//multiple parameters
+
+function add(a, b) {
+  console.log(a + b);
+  
+}
+add(4, 5);
+}
+
+//return statement
+
+//return statement sends a value back from a function
+
+{
+  function add(a, b) {
+    return a + b;
+  }
+  let result = add(10, 20);
+  console.log(result);
+}
+
+{
+  greet();
+
+  function greet() {
+    console.log("Hello!");
+    
+  }
+}
+
+//function expression
+{
+  const greet = function() {
+    console.log("Hi!");
+    
+  };
+
+  greet();
+}
+
+{
+  // greet(); // ReferenceError
+
+const greet = function() {
+    console.log("Hello!");
+};
+}
+
+//arrow functions 
+{
+  const greet = () => {
+    console.log("Yo!");
+    
+  }
+
+  greet();
+
+
+  //with parameters
+
+  const add = (a, b) => {
+    return a + b;
+  };
+
+  console.log(add(10, 20));
+
+  //for a single expression, u can use implicit return
+
+  const sub = (a, b) => a + b;
+  console.log(add(10, 20));
+}
+
+//default parameters
+{
+  function greet(name = "Guest") {
+    console.log(`Hello, ${name}!`);
+    
+  }
+  greet("Barbie")
+  greet()
+
+  //null doesn't trigger the default
+  greet(null);
+}
+
+//rest parameters
+{
+  function add(...numbers) {
+    console.log(numbers);
+    
+  }
+
+  add(10, 20, 30, 40);
+}
+
+//use array methods
+{
+  function calculateTotal(...numbers) {
+    return numbers.reduce((acc, curr) => acc + curr, 0);
+  }
+  console.log(calculateTotal(10, 20, 30));
+  
+}
+
+//callback functions
+{
+  function greet(name, callback) {
+    console.log(`Hello, ${name}`);
+    callback();
+    
+  }
+
+  function sayGoodbye() {
+    console.log("Goodbye!");
+    
+  }
+
+  greet("Barbie", sayGoodbye);
+}
+
+
+//higher order function
+
+//accepts another function as an argument or
+//returns another function
+
+{
+  function calculate(a, b, operation) {
+    return operation(a, b);
+  }
+
+  function add(a, b) {
+    return a + b;
+  }
+
+  function multiply(a, b) {
+    return a * b;
+  }
+
+  console.log(calculate(10, 5, add));
+  console.log(calculate(10, 5, multiply));
+  
+  
+}
+//immediately inovked function expression
+{
+  (function() {
+    console.log("I execute immediately!");
+    
+  }) ();
+
+  //arrow function version
+  (() => {
+    console.log("Hello from IIFE!");
+    
+  })();
+}
+
+//SCOPE
+
+//global scope
+{
+  const name = "Barbie";
+
+  function greet() {
+    console.log(name);   
+  }
+  greet();
+  console.log(name);
+}
+
+//function scope
+{
+  function greet() {
+    const message = "Hello!";
+    console.log(message);
+    
+  }
+  greet();
+
+  //console.log(message); //ReferenceError
+}
+
+//block scope
+{
+  if (true) {
+    let age = 23;
+    const name = "Barbie";
+
+    console.log(age);
+    console.log(name);  
+  }
+}
+
+//lexical scope
+{
+  const name = "Barbie";
+
+  function outer() {
+    const age = 23;
+
+    function inner() {
+      console.log(name);
+      console.log(age);   
+    }
+    inner();
+  }
+  outer();
+}
+
+//scope chain
+{
+  const name = "Barbie";
+
+  function outer() {
+    const age = 23;
+
+    function inner() {
+      const city = "Hyderabad";
+
+      console.log(name);
+      console.log(age);
+      console.log(city);
+      
+      
+      
+    }
+
+    inner();
+  }
+
+  outer();
+}
+
+//closures
+{
+  function counter() {
+    let count = 0;
+
+
+    return function() {
+      count++;
+      console.log(count);
+      
+    };
+  }
+
+  const increment = counter();
+
+  increment();
+  increment();
+  increment();
+}
+
+//hoisting
+{
+  greet();
+
+  function greet() {
+    console.log("Hi!");
+    
+  }
+}
+
+//TDZ - Temporal Dead Zone
+
+//this keyword in functions
+
+{
+  const user = {
+    name: "Barbie",
+
+    greet() {
+      console.log(this.name);
+      
+    }
+  };
+
+  user.greet();
+}
+
+// {
+//   function greet() {
+//     console.log(this);
+    
+//   }
+
+//   greet();
+// }
+
+{
+  const user = {
+    name: "Barbie",
+
+  greet() {
+    const sayHello = () => {
+      console.log(this.name);
+      
+    };
+
+    sayHello();
+  }
+  };
+  user.greet();
+}
+
+//1.
+{
+  function greet() {
+    console.log("Welcome to JavaScript!");
+    
+  }
+  greet();
+}
+
+//2.
+{
+  function add(a, b) {
+    return a + b;
+  }
+
+console.log(add(2, 3));
+
+}
+
+//3.
+{
+  function num(a) {
+    return a ** 2;
+  } 
+
+  console.log(num(5));
+  
+}
+
+//4.
+{
+  function evenOrOdd(num) {
+  if (num % 2 === 0) {
+    console.log(`${num} is even`);
+    
+  } else {
+    console.log(`${num} is odd`);
+  }
+  }
+  evenOrOdd(5);
+}
+
+//5. arrow function 
+{
+const greet = (name) => {
+  console.log(`Hello, ${name}!`);
+  
+};
+greet("Barbie");
+}
+
+//6.
+{
+  function greet(name = "Guest") {
+    console.log(`Hello, ${name}!`);
+    
+  }
+  greet();
+  greet("Alex");
+}
+
+//7.
+{
+  function rest(...nums) {
+    return nums.reduce((acc, curr) => acc + curr, 0);
+    
+  }
+
+  console.log(rest(10, 20, 30));
+  
+}
+
+//8.
+{
+  function cb(name, callback) {
+    console.log(`Hi, ${name}`);
+    console.log(callback());
+    
+  }
+
+  function add(a, b) {
+    return a + b;
+  }
+
+  cb("Barbie", () => add(2, 3));
+  
+}
+
+{
+  function cb(name, callback) {
+    console.log(`Hello, ${name}`);
+    callback();
+  }
+
+  function sayGoodbye() {
+    console.log("Goodbye!");
+    
+  }
+  cb("Barbie",sayGoodbye);
+  
+}
+
+//9.
+{
+  function calculate(a, b, operation) {
+  return operation(a, b);
+};
+
+const add = (a, b) => a + b;
+
+const multiply = (a, b) => a * b;
+
+console.log(calculate(10, 5, add));
+console.log(calculate(10, 5, multiply));
+}
+
+//10.
+{
+(function() {
+console.log("JS revision");
+})();
+}
+
+//11.
+{
+  let name = "Barbie";
+
+  function student(age, city) {
+console.log(`Hi, ${name}!`);
+console.log(`You're ${age} years old`);
+console.log(`You're from ${city}`);
+  }
+  student(23, "Hyderabad");
+}
+
+//12.
+{
+  if (true) {
+    let name = "Barbie";
+    console.log(name);
+    
+  }
+  //console.log(name);
+  
+}
+
+//13.
+{
+function outer() {
+  let name = "Barbie";
+  function inner() {
+    let age = 23;
+    let city = "Hyderabad";
+    console.log(name, age, city);
+    
+  }
+  inner();
+}
+outer();
+}
+
+//14.
+{
+  function counter() {
+    let count = 0;
+
+    function increment() {
+      console.log(count);
+      count++;
+      
+    }
+   return increment;
+  }
+  const result = counter();
+  result();
+  result();
+  result();
+}
+
+//15.
+{
+  console.log(age);
+
+  var age = 23;
+  
+}
+{
+  var age;
+  console.log(age);
+  age = 23;
+  
+}
+{
+  // console.log(age);
+  // let age = 23;
+  
+}
+
+//16.
+{
+  const student = {
+    name: "Barbie",
+    age: "23",
+    introduce: function() {
+      console.log(`My name is ${this.name}`);
+      console.log(`I am ${this.age} years old`);
+      
+      
+    }
+  
+  };
+  student.introduce();
+}
+
+//17.
+{
+function cf(celsius) {
+  return (celsius * 9/5) + 32;
+}
+console.log(cf(0));
+
+}
+{
+  let total = 0;
+
+  function addTotal(num) {
+    total += num;
+    return total;
+  }
+  console.log(addTotal(5));
+  
+}
+
+//18.
+{
+  function double(num) {
+    return num * 2;
+  }
+
+  function addTen(num) {
+    return num + 10;
+  }
+
+  function calculate(num) {
+    return addTen(double(num));
+  }
+
+  console.log(calculate(5));
+  
+}
+
+//SECTION 8 -- MODERN JS FEATURES 
