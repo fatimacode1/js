@@ -429,3 +429,16 @@ Keep learning.`;
 //SyntaxError = Incorrect JS Syntax
 //ReferenceError = Acessing an undeclared or inaccessible variable
 //TypeError = Performing an operation a value's type doesn't support
+
+import {add, PI} from "./two.js";
+
+console.log(add(10, 20));
+console.log(PI);
+
+import greet from "./two.js";
+greet();
+
+import {sub, PIs} from "./two.js";
+console.log(sub(10, 4));
+console.log(PIs);
+

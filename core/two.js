@@ -1,7 +1,5 @@
 //SECTION 1 -- fundamentals of programming
 
-const { use } = require("react");
-const { keyIn } = require("readline-sync");
 
 //Programming is the process of writing instructions that tell a computer what to do.
 
@@ -1881,3 +1879,405 @@ console.log(cf(0));
 }
 
 //SECTION 8 -- MODERN JS FEATURES 
+
+//array destructuring
+
+//traditionla approach
+{
+  const fruits = ["apple","orange", "pineapple", "kiwi"];
+
+  let first = fruits[0];
+  let second = fruits[1];
+
+  console.log(first);
+  console.log(second);
+}
+
+//modern approach
+{
+   const fruits = ["apple","orange", "pineapple", "kiwi"];
+
+   let [first, second ] = fruits;
+
+   console.log(first);
+   console.log(second);
+
+   //skip elements
+   //let [first, , third] = fruits;   
+   
+}
+
+//object destructuring 
+{
+  const student = {
+    name: "Barbie",
+    age: 23,
+    city: "Hyderabad"
+  };
+
+  const {name, age, city} = student;
+  console.log(name);
+  console.log(age);
+  console.log(city);  
+
+  //you can rename variables
+  //const {name: studentName} = fruits;
+  
+
+  //you can provide default values
+  //const {name = "Guest"} = student;
+
+}
+
+
+
+//spread operator
+
+//with arrays
+{
+  const nums = [10, 20, 30];
+  console.log(...nums);
+  
+}
+
+//copying an array
+{
+const original = [1, 2, 3];
+const copy = [...original];
+copy.push(4);
+console.log(original);
+console.log(copy);
+
+
+}
+
+
+//combining arrays
+{
+  const a = [1, 2];
+  const b = [3, 4];
+
+  const combined = [...a, ...b];
+  console.log(combined);
+  
+}
+
+//with objects
+{
+  const student = {
+    name: "Barbie",
+    age: 23
+  };
+
+  const updatedStudent = {
+    ...student,
+    city: "Hyderabad"
+  };
+
+  console.log(updatedStudent);
+  
+}
+
+//spread creates a shallow copy, not a completely independent deep copy.
+
+//rest parameters
+
+//rest collects multiple arguments into a single array
+
+
+{
+function calculateTotal(...numbers) {
+  return numbers.reduce((acc, curr) => acc + curr, 0);
+}
+
+console.log(calculateTotal(10, 20, 30));
+
+}
+
+
+//template literals
+{
+  const name = "Barbie";
+  const age = 23;
+
+  console.log(`Hello, ${name}! Your are ${age} years old.`);
+  
+  //you can also perform calculations
+  console.log(`Total: ${10 + 20}`);
+
+
+  //multiline strings
+  const message = `
+  Hello Barbie!
+  Welcome to JavaScript,
+  Keep learning!`;
+
+  console.log(message);
+  
+}
+
+//regular functions
+{
+  function add(a, b) {
+    return a + b;
+  }
+}
+
+//arrow functions
+{
+  const add = (a, b) => a + b;
+}
+
+//single parameter
+{
+  const square = num => num ** 2;
+}
+
+//multiple statements
+{
+  const greet = name => {
+    console.log(`Hello, ${name}!`);
+    return name.length;
+    
+  };
+  greet("Barbie")
+}
+
+//default parameters
+{
+  function greet(name = "Guest") {
+    console.log(`Hello, ${name}`);
+    
+  }
+  greet();
+  greet("Barbie");
+
+  //important distinction
+  greet(undefined);
+  greet(null);
+}
+
+//enhanced object literals
+
+//traditional
+{
+  const name = "Barbie";
+  const age = 23;
+
+  const student = {
+    name: name,
+    age: age
+  };
+  console.log(student);
+  
+}
+
+//modern
+{
+  const name = "Barbie";
+  const age = 23;
+
+  const student = {
+    name,
+    age,
+  };
+  console.log(student);
+}
+
+//you can also define methods without writing function:
+{
+  const student = {
+    name: "Barbie",
+
+    greet() {
+      console.log(`Hello, I'm ${this.name}`);
+      
+    }
+  };
+  student.greet();
+}
+
+//optional chaining
+
+//without optional chaining
+{
+const student = {
+  name: "Barbie"
+};
+//console.log(student.address.city);
+//throws TypeError
+
+
+//with optional chaining
+console.log(student.address?.city);
+
+}
+
+//you can also use it with methods
+{
+  const user = {};
+  user.greet?.();
+  console.log(user);
+  
+}
+
+//nullish coalescing
+{
+  let username;
+  console.log(username ?? "Guest");
+  
+  console.log(0 || 100);
+  console.log(0 ?? 100);
+  //|| uses the right side when the left side is falsy
+  //?? uses the right side only when the left side is null or undefined
+  
+}
+
+//short circuit evaluation
+{
+  const isLoggedIn = true;
+
+  isLoggedIn && console.log("Welcome");
+  
+}
+
+{
+  const username  = "";
+
+  const displayName = username || "Guest";
+
+  console.log(displayName);
+  
+}
+
+//modules -- import and export
+
+  export function add(a, b) {
+    return a + b;
+  }
+
+  export const PI = 3.14159;
+
+  export default function greet() {
+    console.log("Hello Barbie!");
+    
+  }
+
+
+//1.
+{
+  const fruits = ["apple", "orange", "mango", "pineapple"];
+
+  const [first, ,third] = fruits;
+  console.log(first, third);
+  
+ }
+
+ //2.
+ {
+  let student = {
+    name: "Barbie",
+    age: 23
+  }
+
+  let {name: studentName, age} = student;
+  console.log(studentName, age);
+  
+ }
+
+ //3.
+ {
+let arr1 = [1, 2];
+let arr2 = [3, 4];
+
+let combined = [...arr1, ...arr2];
+console.log(combined);
+ }
+
+ //4.
+ {
+  let fruits = ["apple", "orange", "mango", "cherry"];
+
+  let copy = [...fruits, "pineapple"];
+  console.log(copy);
+  console.log(fruits);
+  
+  
+ }
+
+ //5.
+ {
+  function add(...nums) {
+    return nums.reduce((acc, curr) => acc + curr, 0);
+  }
+  console.log(add(10, 20, 30));
+  
+ }
+
+ //6.
+ {
+  let name = "Barbie";
+  let age = 23;
+  let city = "Hyderabad";
+
+  let message = `${name} is ${age} years old. She lives in ${city}`;
+  console.log(message);
+ }
+
+ //7.
+ {
+  const sq = (num) => num ** 2;
+  console.log(sq(4));
+   
+ }
+
+ //8.
+ {
+  function greet(name = "Guest") {
+    console.log(`Hello, ${name}!`);
+    
+  }
+  greet();
+  greet("Barbie");
+ }
+
+ //9.
+ {
+const name = "Barbie";
+const age = 23;
+
+const student  = {
+  name,
+  age
+}
+console.log(student);
+
+ }
+
+ 
+ //10.
+ {
+  const student = {
+    name: "Barbie"
+  };
+  console.log(student.address?.city);
+  
+ }
+
+//11.
+ {
+console.log(0 || 100);
+console.log(0 ?? 100);
+ }
+
+ //12.
+ 
+  export const PIs = 3.141;
+
+  export function sub(a, b) {
+    return a - b;
+  }
+
+
+
+ 
