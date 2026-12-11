@@ -2279,5 +2279,452 @@ console.log(0 ?? 100);
   }
 
 
+//SECTION 9 -- MODERN ARRAY METHODS AND ES6 FEATURES
+
+//forEach()
+{
+  const fruits = ["apple", "mango", "orange"];
+
+  fruits.forEach(function(fruit) {
+    console.log(fruit);
+    
+  });
+
+  //using an arrow function
+
+  fruits.forEach(fruit => console.log(fruit)
+  );
+
+  //you can also access the index
+  fruits.forEach((fruit, index) => {
+    console.log(index, fruit);
+    
+  })
+}
 
  
+//map
+{
+  const nums = [1, 2, 3, 4];
+
+   const doubled = nums.map(num => num * 2);
+   console.log(doubled);
+
+   //product prices
+   const price = [100, 200, 300];
+
+   const discountPrice = price.map(price => price * 0.9);
+   console.log(discountPrice);
+   
+   
+}
+
+//filter()
+{
+  const nums = [10, 15, 20, 25, 30];
+
+  const evenNumbers = nums.filter(num => num % 2 === 0);
+
+  console.log(evenNumbers);
+  
+
+  //filtering products
+  const products = [
+    {name: "Laptop", price: 50000},
+    {name: "Mouse", price: 500},
+    {name: "Keyboard", price: 1500}
+  ];
+
+  const affordable = products.filter(product => product.price < 2000);
+
+  console.log(affordable);
+  
+}
+
+//find() and findIndex()
+{
+  const nums = [10, 20, 30, 40];
+
+  const result = nums.find(num => num > 20);
+
+  console.log(result);
+  
+
+  //findIndex() returns the index of the first matching elements
+  const index = nums.findIndex(num => num > 20);
+  console.log(index);
+  
+}
+
+//if no match:
+//find() returns undefined
+//findIndex() returns -1
+
+
+//some() and every()
+
+//these methods return boolean values (true or false)
+{
+  const nums = [1, 3, 5, 8];
+
+  const hasEven = nums.some(num => num % 2 === 0);
+
+  console.log(hasEven);
+  
+}
+
+//every()
+{
+  const nums = [2, 4, 6, 8];
+  const allEven = nums.every(num => num % 2 === 0);
+
+  console.log(allEven);
+  
+}
+
+//reduce()
+/* array.reduce((acc, curr) => {
+  return acc + curr}, initial);*/
+
+//example
+{
+  const nums = [10, 20, 30];
+  const total = nums.reduce((acc, curr) => {
+    return acc + curr;
+  }, 0);
+
+  console.log(total);
+  
+
+  //shopping cart
+  const cart = [
+    {name: "Mouse", price: 500},
+    {name: "Keyboard", price: 1500},
+    {name: "Headphones", price: 2000}
+  ];
+
+  const t = cart.reduce((acc, product) => {
+    return acc + product.price;
+  }, 0);
+
+  console.log(t);
+  
+}
+
+//sort()
+{
+  const nums = [100, 5, 20, 3];
+  nums.sort();
+  console.log(nums);
+
+}
+
+ //for numerical values
+ {
+
+  //ascending order
+  const nums = [100, 5, 20, 3];
+  nums.sort((a, b) => a - b);
+  console.log(nums);
+  
+
+  //descending order
+  nums.sort((a, b) => b - a);
+  console.log(nums);
+  
+
+  //sorting strings
+  const names = ["Zara", "Barbie", "Alex"];
+  names.sort();
+  console.log(names);
+
+  //for more language-aware string comparison, use localeCompare();
+
+  names.sort((a, b) => a.localeCompare(b));
+  
+ }
+
+ //sort() mutates the original array
+ {
+  const nums = [40, 10, 30, 20];
+  const sorted = [...nums].sort((a, b) => a - b);
+  console.log(sorted);
+  
+ }
+
+ //flat() and flatMap()
+
+ //flat creates a new array with nested arrays flattened
+ {
+  const nums = [1, 2, [3, 4], [5, 6]];
+  console.log(nums.flat());;
+   
+
+  //can specify depth
+  const arr = [1, [2, [3, 4]]];
+  console.log(arr.flat(2));
+  
+ }
+
+ //flatMap()
+ {
+  const nums = [1, 2, 3];
+  const result = nums.flatMap(num => [num, num * 2]);
+  console.log(result);
+  
+ }
+
+ {
+  const nums = [2, 4];
+  const result = nums.flatMap(num => [num + 1]);
+  console.log(nums);
+  
+ }
+
+//list of products
+{
+  const products = [
+    {name: "Shirt", sizes: ["S", "M", "L"],
+    },
+    {name: "Shoes", sizes: ["7", "8", "9"]}
+  ];
+
+  const sizes = products.map(product => product.sizes);
+  console.log(sizes);
+  
+
+  const s = products.flatMap(product => product.sizes);
+  console.log(s);
+  
+}
+
+//includes() and indexOf()
+//both help search for values in arrays
+{
+  const fruits = ["apple", "orange", "mango", "cherry"];
+  console.log(fruits.includes("mango"));
+  console.log(fruits.includes("banana"));
+  
+  console.log(fruits.indexOf("mango"));
+  console.log(fruits.indexOf("banana"));
+  
+  
+}
+
+//array.from() and array.of()
+
+{
+  const name = "Barbie";
+  const letters = Array.from(name);
+  console.log(letters);
+
+  const numbers = Array.from("123", Number);
+  console.log(numbers);
+  
+  
+}
+
+//Array.of()
+{
+  const nums = Array.of(5);
+  console.log(nums);
+  
+
+  console.log(Array(5));
+  console.log(Array.of(5));
+  
+  
+}
+
+//set - collection of unique values
+{
+  const nums = [1, 2, 2, 3, 3, 4];
+  
+  const unique = new Set(nums);
+  console.log(unique);
+  
+  const arr = [...new Set(nums)];
+
+  console.log(arr);
+  
+}
+
+//useful methods
+{
+  const fruits = new Set(["apple", "mango"]);
+
+  fruits.add("orange");
+  fruits.delete("apple");
+
+  console.log(fruits.has("mango"));
+  console.log(fruits.size);
+  
+  
+}
+
+//map
+{
+  const student = new Map();
+
+  student.set("name", "Barbie");
+  student.set("age", 23);
+  student.set("city", "Hyderabad");
+
+  console.log(student.get("name"));
+  console.log(student.has("age"));
+  console.log(student.size);
+
+  student.delete("city");
+
+}
+
+{
+  const student = new Map();
+  student.set("name", "Barbie");
+  student.set("name", "Ken");
+
+  console.log(student.get("name"));
+  console.log(student.size);
+
+  student.delete("city");
+
+  console.log(student);
+ 
+}
+
+//looping through a map
+// {
+//   for (const [key, value] of student) {
+//     console.log(key, value);
+    
+//   }
+// }
+
+//1.
+{
+  const fruits = ["apple", "orange", "pineapple", "mango"];
+
+ fruits.forEach((fruit, index) => {
+  console.log(index, fruit);
+  
+ } );
+}
+
+//2.
+{
+  const nums = [2, 3, 4, 5];
+ const square = nums.map((num) => num ** 2
+  );
+  console.log(square);
+}
+
+//3.
+{
+  const nums = [10, 20, 30, 40, 50, 60, 70, 80];
+
+  const greaterThan50 = nums.filter((num) => num > 50);
+  console.log(greaterThan50);
+  
+}
+
+//4.
+{
+  const students = [
+    {name: "Alex", age: 23},
+    {name: "John", age: 19},
+    {name: "Chloe", age: 22},
+    {name: "Sebastian", age: 25}
+  ];
+  
+const older = students.find((student) => student.age > 20 );
+console.log(older);
+}
+
+//5.
+{
+  const products = [
+    {name: "Keyboard", price: 2020},
+     {name: "Mouse", price: 200},
+      {name: "Monitor", price: 50000},
+       {name: "Headset", price: 1004}
+  ];
+
+ const findK = products.findIndex((product) => product.name === "Keyboard");
+  console.log(findK);
+  
+}
+
+//6.
+{
+  const nums = [1, 2, 3, 4 , -5];
+  const negative = nums.some((num) => num < 0);
+  console.log(negative);
+  
+}
+
+//7.
+{
+    const nums = [1, 2, 3, 4 , -5];
+
+    let positive = nums.every((num) => num > 0 );
+    console.log(positive);
+    
+}
+
+//8.
+{
+  const cart = [
+    {name: "Keyboard", price: 2020},
+     {name: "Mouse", price: 200},
+      {name: "Monitor", price: 50000},
+       {name: "Headset", price: 1004}
+  ];
+
+  const totalPrice = cart.reduce((acc, curr) => acc + curr.price, 0);
+  console.log(totalPrice);
+  
+}
+
+//9.
+{
+const nums = [3, 100, 200, 4, 6];
+
+const ascending = [...nums].sort((a, b) => a - b);
+const descending = [...nums].sort((a, b) => b - a);
+console.log(ascending);
+console.log(descending);
+}
+
+//10.
+{
+  let arr = [1, [2,[ 3]]];
+  let newArray = arr.flat(2);
+
+  console.log(newArray);
+  
+}
+
+//11.
+{
+  let array = ["apple", "apple", "orange", "orange"];
+
+  let unique = new Set(array);
+  
+  console.log(unique);
+  
+}
+
+//12.
+{
+  const student = new Map();
+
+  student.set("name", "barbie");
+
+  student.set("age", 23);
+  
+  student.set("city", "hyderabad");
+
+  console.log(student);
+  
+
+}
